@@ -1,5 +1,95 @@
 window.CASES = [
   {
+    "id": "sb-28989",
+    "title": "Timberland 为史努比穿上六寸靴",
+    "advertiser": "Timberland",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "Snoopy 耍酷登场~",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/38450-M85QfQpWHzbfX9dn.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/28989",
+    "date": "2026-11-29",
+    "added_at": "2026-11-29",
+    "score": 25
+  },
+  {
+    "id": "sb-29132",
+    "title": "Dior 把经典手袋建了出来？",
+    "advertiser": "Dior",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "把动画里的童话世界搬进北京三里屯！",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/198246-c5t9o31knBydkUEy.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29132",
+    "date": "2026-11-29",
+    "added_at": "2026-11-29",
+    "score": 25
+  },
+  {
+    "id": "sb-28988",
+    "title": "On 携手 Erewhon 为日常能量续航",
+    "advertiser": "On",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "记录洛杉矶人的生活日常。",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/38450-RFJcLaWZ-rRSb4Wn.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/28988",
+    "date": "2026-11-29",
+    "added_at": "2026-11-29",
+    "score": 25
+  },
+  {
+    "id": "sb-29136",
+    "title": "Short Sentence 在上海开了家针织俱乐部",
+    "advertiser": "Short Sentence",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "从一根纱线出发，探索针织与日常生活的想象。",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/38450-wg0EwelG_FEiZ_fq.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29136",
+    "date": "2026-11-29",
+    "added_at": "2026-11-29",
+    "score": 25
+  },
+  {
+    "id": "auto-20261129-1",
+    "title": "可隆户外奇幻悬疑大片《拯救梅准备》",
+    "advertiser": "",
+    "agency": "",
+    "campaignType": "最新案例",
+    "summary": "可隆携手胡歌、鑫仔，把「户外安全课」拍成了一部黑色幽默的悬疑片。 山林深处，一场荒野追击正在上演，等你直击第一现场！",
+    "images": [
+      "https://resource.meihua.info/FosNsTG-27fZSbfdjEskPoZeZU0D"
+    ],
+    "source": "梅花网",
+    "award": "",
+    "priority": false,
+    "url": "https://www.meihua.info/shots/7108364353553408",
+    "date": "2026-11-27",
+    "added_at": "2026-11-29",
+    "score": 26
+  },
+  {
     "id": "auto-20261127-2",
     "title": "世界儿童日，喜茶把小朋友们的画做成了绘本",
     "advertiser": "喜茶",
