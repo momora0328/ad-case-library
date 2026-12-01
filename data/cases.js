@@ -1,5 +1,77 @@
 window.CASES = [
   {
+    "id": "sb-29131",
+    "title": "喜茶 × 智力有限设计工作室画出你的「日常小表情」",
+    "advertiser": "喜茶",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "用一个「小表情」，能接住此刻的心情～",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/198246-c8B1UkGU0mC9e8Zi.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29131",
+    "date": "2026-12-01",
+    "added_at": "2026-12-01",
+    "score": 25
+  },
+  {
+    "id": "sb-29147",
+    "title": "CASETiFY 开启品牌 15 周年庆典活动",
+    "advertiser": "CASETiFY",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "首尔全球旗舰店周年展启幕，同步宣布设立 CASETiFY Design Award",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/24325-5SfLGzoQuB475BYP.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29147",
+    "date": "2026-12-01",
+    "added_at": "2026-12-01",
+    "score": 25
+  },
+  {
+    "id": "sb-29129",
+    "title": "卡姿兰官宣虞书欣成为全球品牌代言人",
+    "advertiser": "",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "黑磁持妆，高能「欣」登场",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/198246-tNJvv8qZO9hdsj5W.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29129",
+    "date": "2026-12-01",
+    "added_at": "2026-12-01",
+    "score": 25
+  },
+  {
+    "id": "sb-29142",
+    "title": "杨洋成为成为 ASICS 亚瑟士亚太区品牌代言人",
+    "advertiser": "ASICS",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "和我一起，就这 YANG 跑舒适",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/198246-3f46LhHyq3WVmNZ7.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29142",
+    "date": "2026-12-01",
+    "added_at": "2026-12-01",
+    "score": 25
+  },
+  {
     "id": "sb-28989",
     "title": "Timberland 为史努比穿上六寸靴",
     "advertiser": "Timberland",
