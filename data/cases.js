@@ -1,5 +1,167 @@
 window.CASES = [
   {
+    "id": "auto-20261204-1",
+    "title": "寻人启事：千问全网找最有创造力你！",
+    "advertiser": "寻人启事",
+    "agency": "",
+    "campaignType": "最新案例",
+    "summary": "千问 AI 创造大赛脑洞短片：欢迎脑洞大开、爱动手创作的创意达人来大显身手！",
+    "images": [
+      "https://resource.meihua.info/FosNsTG-27fZSbfdjEskPoZeZU0D"
+    ],
+    "source": "梅花网",
+    "award": "",
+    "priority": false,
+    "url": "https://www.meihua.info/shots/7119355192493056",
+    "date": "2026-12-03",
+    "added_at": "2026-12-04",
+    "score": 26
+  },
+  {
+    "id": "auto-20261204-2",
+    "title": "麦当劳首次推出可以做手账的两用年历",
+    "advertiser": "麦当劳",
+    "agency": "",
+    "campaignType": "最新案例",
+    "summary": "麦当劳和麦麦粉丝、专业插画师 MR.UNICORN 共创 2027 麦麦年历 这是麦麦首次推出既可以做台历、也可以做手掌行事历的多用年历 收录了12个脑洞大开的「我就喜欢」的故事，还附赠同主题胶带、贴纸、收藏海报！",
+    "images": [
+      "https://resource.meihua.info/FiC7fWHbmcjng_r5J2aBQh7fsvAW?imageslim"
+    ],
+    "source": "梅花网",
+    "award": "",
+    "priority": false,
+    "url": "https://www.meihua.info/shots/7119337337586688",
+    "date": "2026-12-03",
+    "added_at": "2026-12-04",
+    "score": 26
+  },
+  {
+    "id": "auto-20261204-3",
+    "title": "这个冬天，来星巴克和宝可梦相遇吧！",
+    "advertiser": "星巴克",
+    "agency": "",
+    "campaignType": "最新案例",
+    "summary": "这个冬天来星巴克，喝一杯芝士醇拿铁，享受宝可梦们的治愈陪伴~",
+    "images": [
+      "https://resource.meihua.info/FuPROaazqecCLPo-5LIf8QfIYDPu?imageslim"
+    ],
+    "source": "梅花网",
+    "award": "",
+    "priority": false,
+    "url": "https://www.meihua.info/shots/7119320214373376",
+    "date": "2026-12-03",
+    "added_at": "2026-12-04",
+    "score": 26
+  },
+  {
+    "id": "sb-29146",
+    "title": "麦当劳出手账日历啦！",
+    "advertiser": "麦当劳",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "手账 er 的天选年历出现了！",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/24325-LlUIU7WVhBQmD-9p.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29146",
+    "date": "2026-12-03",
+    "added_at": "2026-12-04",
+    "score": 25
+  },
+  {
+    "id": "sb-29158",
+    "title": "T3 出行联合杭州交警拍了部 AI 短剧！",
+    "advertiser": "",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "出行行业首部 AI 定制短剧《重启·车神归来》",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/24325-nK2fUteC1A7TcUgh.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29158",
+    "date": "2026-12-03",
+    "added_at": "2026-12-04",
+    "score": 25
+  },
+  {
+    "id": "sb-29148",
+    "title": "喜茶拯救城市户外广告！",
+    "advertiser": "喜茶",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "喜茶，完全就是奶茶界的苹果吧！",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/24325-QU3841ssQV8BMihC.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29148",
+    "date": "2026-12-03",
+    "added_at": "2026-12-04",
+    "score": 25
+  },
+  {
+    "id": "sb-29155",
+    "title": "MANNER × WOOYOUNGMI 以风味注解独特叙事",
+    "advertiser": "MANNER",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "衣褶与风味，同频相遇",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/24325-OsSASBwhBkLYXYOJ.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29155",
+    "date": "2026-12-03",
+    "added_at": "2026-12-04",
+    "score": 25
+  },
+  {
+    "id": "auto-20261204-4",
+    "title": "Gentle Monster 智能眼镜视觉大片：旅馆未眠夜",
+    "advertiser": "Gentle Monster",
+    "agency": "",
+    "campaignType": "最新案例",
+    "summary": "Gentle Monster 首部智能眼镜系列视觉大片，由奥斯卡影帝 Joaquin Phoenix 主演，《利益区域》《皮囊之下》导演 Jonathan Glazer 执导。 短片的故事围绕一位推销员展开。他入住了一家陌生的酒店，原本寻常的出差，迅速滑向一场梦境与现实交织的心理迷宫。",
+    "images": [
+      "https://resource.meihua.info/Fl1GBmcO3Nzq3_tGQq8OC5ule-Mc"
+    ],
+    "source": "梅花网",
+    "award": "",
+    "priority": false,
+    "url": "https://www.meihua.info/shots/7108334171653120",
+    "date": "2026-12-02",
+    "added_at": "2026-12-04",
+    "score": 26
+  },
+  {
+    "id": "auto-20261204-5",
+    "title": "迪奥手绘节日动画《克里斯汀•迪奥的缤纷圣诞》",
+    "advertiser": "",
+    "agency": "",
+    "campaignType": "最新案例",
+    "summary": "岁末将至，迪奥邀请法国动画导演西尔万·肖梅，特别呈献手绘风格动画《克里斯汀•迪奥的缤纷圣诞》。 当好莱坞魅力邂逅圣诞幻梦，一场交织魔法与想象的奇妙篇章就此展开。",
+    "images": [
+      "https://resource.meihua.info/Fl1GBmcO3Nzq3_tGQq8OC5ule-Mc"
+    ],
+    "source": "梅花网",
+    "award": "",
+    "priority": false,
+    "url": "https://www.meihua.info/shots/7100943663973376",
+    "date": "2026-12-02",
+    "added_at": "2026-12-04",
+    "score": 26
+  },
+  {
     "id": "sb-29131",
     "title": "喜茶 × 智力有限设计工作室画出你的「日常小表情」",
     "advertiser": "喜茶",
