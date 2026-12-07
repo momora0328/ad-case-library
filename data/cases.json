@@ -1,5 +1,131 @@
 [
   {
+    "id": "auto-20261207-1",
+    "title": "淘宝双12：吃穿用住都好有品啊，厉娜！",
+    "advertiser": "淘宝",
+    "agency": "",
+    "campaignType": "最新案例",
+    "summary": "和淘宝双12生活大使厉娜 一起，解锁日子的更多「享」法！",
+    "images": [
+      "https://resource.meihua.info/Fni8J1tlOjM6W82brKkYDend6WU6"
+    ],
+    "source": "梅花网",
+    "award": "",
+    "priority": false,
+    "url": "https://www.meihua.info/shots/7124896656688128",
+    "date": "2026-12-07",
+    "added_at": "2026-12-07",
+    "score": 26
+  },
+  {
+    "id": "auto-20261207-2",
+    "title": "李昀锐正式成为淘宝闪购品牌大使！",
+    "advertiser": "淘宝",
+    "agency": "",
+    "campaignType": "最新案例",
+    "summary": "淘宝闪购官宣李昀锐成为品牌大使！ 快跟上李昀锐的闪购步，一起解锁冬日即时幸福～",
+    "images": [
+      "https://resource.meihua.info/FosNsTG-27fZSbfdjEskPoZeZU0D"
+    ],
+    "source": "梅花网",
+    "award": "",
+    "priority": false,
+    "url": "https://www.meihua.info/shots/7124846935049216",
+    "date": "2026-12-07",
+    "added_at": "2026-12-07",
+    "score": 26
+  },
+  {
+    "id": "auto-20261207-3",
+    "title": "Apple：充电5分钟，能顶5小时",
+    "advertiser": "Apple",
+    "agency": "",
+    "campaignType": "最新案例",
+    "summary": "有iPhone 18 Pro Max，长途飞行也能轻松应对",
+    "images": [
+      "https://resource.meihua.info/Fn-6vRHkFq3Gij9Akvql-Mh0ddzF"
+    ],
+    "source": "梅花网",
+    "award": "",
+    "priority": false,
+    "url": "https://www.meihua.info/shots/7124839492142080",
+    "date": "2026-12-07",
+    "added_at": "2026-12-07",
+    "score": 26
+  },
+  {
+    "id": "sb-29149",
+    "title": "观夏和你一起「数羊入梦」",
+    "advertiser": "观夏",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "做一只普通的小羊也很好。",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/210618-U0AoIi7sb2CE_CG0.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29149",
+    "date": "2026-12-07",
+    "added_at": "2026-12-07",
+    "score": 25
+  },
+  {
+    "id": "sb-29145",
+    "title": "李昀锐成为淘宝闪购品牌大使",
+    "advertiser": "淘宝",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "你的冬日好「昀」 突然「闪」现",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/198246-y1sra6XfFOQm9ipl.png?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29145",
+    "date": "2026-12-07",
+    "added_at": "2026-12-07",
+    "score": 25
+  },
+  {
+    "id": "sb-29174",
+    "title": "Havaianas 官宣 TWICE 成员 Sana 为全球品牌大使",
+    "advertiser": "Havaianas",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "联名胶囊系列将于 2027 年正式推出。",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/38450-5JcTofqRkU6DzJsQ.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29174",
+    "date": "2026-12-07",
+    "added_at": "2026-12-07",
+    "score": 25
+  },
+  {
+    "id": "sb-29165",
+    "title": "苹果让「成为父母」不再有障碍",
+    "advertiser": "苹果",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "为每位家长贴心设计",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/210618-yGbSaTc_HiVpCTyH.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29165",
+    "date": "2026-12-07",
+    "added_at": "2026-12-07",
+    "score": 25
+  },
+  {
     "id": "sb-29166",
     "title": "老许飞等来了第一位朋友千问！",
     "advertiser": "",
