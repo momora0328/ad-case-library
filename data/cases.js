@@ -1,5 +1,149 @@
 window.CASES = [
   {
+    "id": "auto-20261211-1",
+    "title": "梅西已加盟格兰芬多魁地奇球队",
+    "advertiser": "",
+    "agency": "",
+    "campaignType": "最新案例",
+    "summary": "梅西出演 HBO《哈利·波特》剧集宣传短片：原来，魔法已在赛场显现......",
+    "images": [
+      "https://resource.meihua.info/Fl1GBmcO3Nzq3_tGQq8OC5ule-Mc"
+    ],
+    "source": "梅花网",
+    "award": "",
+    "priority": false,
+    "url": "https://www.meihua.info/shots/7129324634653696",
+    "date": "2026-12-11",
+    "added_at": "2026-12-11",
+    "score": 26
+  },
+  {
+    "id": "auto-20261211-2",
+    "title": "小红书发布2026年度关键词：手搓",
+    "advertiser": "小红书",
+    "agency": "",
+    "campaignType": "最新案例",
+    "summary": "今年，小红书平台上 “手搓” 相关内容播放超70亿次，是去年的4.2倍。 这些手搓党，正在用双手不断创作自己想要的生活......",
+    "images": [
+      "https://resource.meihua.info/Frpq4aNKfDMvPCZNQf2HPXM7rz_w?imageslim"
+    ],
+    "source": "梅花网",
+    "award": "",
+    "priority": false,
+    "url": "https://www.meihua.info/shots/7128992570344448",
+    "date": "2026-12-11",
+    "added_at": "2026-12-11",
+    "score": 26
+  },
+  {
+    "id": "auto-20261211-3",
+    "title": "让萌萌的小家伙，为你展示 vivo S70 的灵动设计！",
+    "advertiser": "vivo",
+    "agency": "",
+    "campaignType": "最新案例",
+    "summary": "vivo S70 雪地精灵：把冬日的浪漫，藏进每一处设计里~",
+    "images": [
+      "https://resource.meihua.info/FspJutbRdZ3cOBNGRIdNEZ9sJpP7"
+    ],
+    "source": "梅花网",
+    "award": "",
+    "priority": false,
+    "url": "https://www.meihua.info/shots/7128975822685184",
+    "date": "2026-12-11",
+    "added_at": "2026-12-11",
+    "score": 26
+  },
+  {
+    "id": "auto-20261211-5",
+    "title": "美团团购：太子驾到 省钱有道",
+    "advertiser": "美团",
+    "agency": "",
+    "campaignType": "最新案例",
+    "summary": "太子张呈借酒消愁，竟与店小二雷淞然意外灵魂互换。这太子之位还能保住吗？",
+    "images": [
+      "https://resource.meihua.info/FiW_6AZviw9R-69zwJMeBBcH4m5G"
+    ],
+    "source": "梅花网",
+    "award": "",
+    "priority": false,
+    "url": "https://www.meihua.info/shots/7130647476257792",
+    "date": "2026-12-11",
+    "added_at": "2026-12-11",
+    "score": 26
+  },
+  {
+    "id": "sb-29209",
+    "title": "「美国队长」来了，也要逛名创优品！",
+    "advertiser": "名创优品",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "名创优品，喜提「上海落地签」",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/210618-G-HaLkw-UvJD8FLe.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29209",
+    "date": "2026-12-11",
+    "added_at": "2026-12-11",
+    "score": 25
+  },
+  {
+    "id": "sb-29213",
+    "title": "Timberland × FRGMT 打开街头灵感视角",
+    "advertiser": "Timberland",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "这场街头派对，等你一起加入！",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/24325-OHIgAzT1T8TbQI0f.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29213",
+    "date": "2026-12-11",
+    "added_at": "2026-12-11",
+    "score": 25
+  },
+  {
+    "id": "sb-29198",
+    "title": "北京环球度邀你共度圣诞",
+    "advertiser": "",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "圣诞节到了，北京环球又有新花样",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/24325-hiB9vsTvnhFYIWeB.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29198",
+    "date": "2026-12-11",
+    "added_at": "2026-12-11",
+    "score": 25
+  },
+  {
+    "id": "sb-29219",
+    "title": "影视飓风在广州卖羽绒服？",
+    "advertiser": "",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "主打一个反向营销！",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/24325-jltMLM8iOoOMeRFf.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29219",
+    "date": "2026-12-11",
+    "added_at": "2026-12-11",
+    "score": 25
+  },
+  {
     "id": "auto-20261209-1",
     "title": "这个圣诞，《小鬼当家》的凯文被落在了麦当劳里",
     "advertiser": "麦当劳",
