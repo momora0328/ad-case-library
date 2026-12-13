@@ -1,5 +1,77 @@
 window.CASES = [
   {
+    "id": "sb-29207",
+    "title": "沃尔玛变身「复联痛店」",
+    "advertiser": "",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "简单为先，玛上集结",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/210618-X4q0aTQKNy0cM2_d.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29207",
+    "date": "2026-12-13",
+    "added_at": "2026-12-13",
+    "score": 25
+  },
+  {
+    "id": "sb-29226",
+    "title": "ektos × SOAR「跑」进三十年前的上海",
+    "advertiser": "ektos",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "把档案里的上海，穿上身，继续跑",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/198246-kW7eBC0FJsj_Rgms.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29226",
+    "date": "2026-12-12",
+    "added_at": "2026-12-13",
+    "score": 25
+  },
+  {
+    "id": "sb-29211",
+    "title": "宜家把自己变成 skills 啦?",
+    "advertiser": "宜家",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "一张纸就能搞定整个客厅！",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/198246-7uckNxZKV8VMxypY.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29211",
+    "date": "2026-12-12",
+    "added_at": "2026-12-13",
+    "score": 25
+  },
+  {
+    "id": "sb-29216",
+    "title": "羽西 35 周年品牌重磅焕新",
+    "advertiser": "",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "美，自有生命力",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/198246-UEzY0RD3FXeBhhs0.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29216",
+    "date": "2026-12-12",
+    "added_at": "2026-12-13",
+    "score": 25
+  },
+  {
     "id": "auto-20261211-1",
     "title": "梅西已加盟格兰芬多魁地奇球队",
     "advertiser": "",
