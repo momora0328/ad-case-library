@@ -432,7 +432,10 @@ def collect_digitaling(target=3, days=10):
     ⚠️ 必须逐卡切段（按 work_item 切），禁止跨卡 findall（会 A 卡图配 B 卡标题）。"""
     html = fetch(DG_URL)
     if not html or "work_item" not in html:
-        print("[DG] 列表页抓取失败/结构变更")
+        # 诊断：GitHub Actions 跑在海外机房，国内站点可能限流/返回验证页
+        n = len(html or "")
+        print("[DG] 列表页抓取失败: 字节=%d 含work_item=%s" %
+              (n, ("work_item" in (html or ""))))
         return []
     cards = re.split(r'<div class="f_l work_item[^"]*?con_(\d+)"', html)
     out = []
