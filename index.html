@@ -72,7 +72,14 @@
         <button class="chip" data-cat="洞察">🔍 洞察</button>
         <button class="chip" data-cat="胡思乱想">🌀 胡思乱想</button>
       </div>
-      <button id="new-idea" class="btn-primary">＋ 新建</button>
+      <div class="idea-actions">
+        <button id="sync-btn" class="btn-sync" title="云同步设置">
+          <span class="sync-dot"></span><span id="sync-label">未云同步</span>
+        </button>
+        <button id="new-idea" class="btn-new-idea">
+          <span class="plus">＋</span><span>记一条 idea</span>
+        </button>
+      </div>
     </div>
 
     <div id="idea-grid" class="card-grid"></div>
@@ -102,7 +109,33 @@
       <button id="idea-cancel" class="btn-ghost">取消</button>
       <button id="idea-save" class="btn-primary">保存</button>
     </div>
-    <p class="modal-note">网站直接写 = 本机临时草稿（带图也会留在这台设备）；想跨设备同步，微信 / 对话框发我「加idea：…」并附上图片即可，我帮你存进云端 🌥️</p>
+    <p class="modal-note">💡 记下来会自动存好。配好「云同步」后，手机和电脑都能看到（图片只留在当前设备）。</p>
+  </div>
+</div>
+
+<!-- ========== 云同步设置弹窗 ========== -->
+<div id="sync-modal" class="modal hidden">
+  <div class="modal-box">
+    <h3>☁️ 云同步设置</h3>
+    <p class="sync-desc">
+      <b>只需设置一次。</b>填一个 GitHub 令牌后，在这里记的 idea 会自动存到云端，
+      <b>手机、电脑都能看到</b>（换设备时重新填一次即可）。
+      <br/>令牌只保存在你这台设备的浏览器里，不会上传到任何服务器。
+    </p>
+    <ol class="sync-steps">
+      <li>打开 <a href="https://github.com/settings/tokens?type=beta" target="_blank" rel="noopener">GitHub 令牌页面</a>（Fine-grained tokens）</li>
+      <li>点 <b>Generate new token</b>，Repository access 只勾 <code>momora0328/ad-case-library</code></li>
+      <li>Permissions → Repository permissions → <code>Contents</code> 选 <b>Read and write</b>，其他不用改</li>
+      <li>生成后复制令牌，粘到下面，点「保存并测试」</li>
+    </ol>
+    <label>GitHub 令牌</label>
+    <input id="sync-token" type="password" placeholder="github_pat_... 或 ghp_..." autocomplete="off">
+    <div class="modal-actions">
+      <button id="sync-clear" class="btn-ghost">清除</button>
+      <button id="sync-cancel" class="btn-ghost">取消</button>
+      <button id="sync-save" class="btn-primary">保存并测试</button>
+    </div>
+    <p id="sync-status" class="sync-status"></p>
   </div>
 </div>
 
