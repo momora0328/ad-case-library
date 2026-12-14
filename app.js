@@ -5,19 +5,29 @@
   const LS_KEY = "lehe_ideas_v1";
   let CASES = window.CASES || [];
 
-  /* ---------- 视图切换 ---------- */
+  /* ---------- 视图切换（支持网址后缀 #idea 直达） ---------- */
   const tabs = document.querySelectorAll(".tab");
   const views = {
     paper: document.getElementById("view-paper"),
     idea: document.getElementById("view-idea"),
   };
+  function switchView(name, pushHash) {
+    if (!views[name]) return;
+    tabs.forEach((x) => x.classList.toggle("active", x.dataset.view === name));
+    Object.keys(views).forEach((k) =>
+      views[k].classList.toggle("active", k === name)
+    );
+    if (pushHash) {
+      history.replaceState(null, "", name === "idea" ? "#idea" : "#cases");
+    }
+  }
   tabs.forEach((t) =>
-    t.addEventListener("click", () => {
-      tabs.forEach((x) => x.classList.remove("active"));
-      t.classList.add("active");
-      Object.values(views).forEach((v) => v.classList.remove("active"));
-      views[t.dataset.view].classList.add("active");
-    })
+    t.addEventListener("click", () => switchView(t.dataset.view, true))
+  );
+  // 网址带 #idea 时直接打开 idea 板块（方便收藏成书签直达）
+  if (location.hash === "#idea") switchView("idea", false);
+  window.addEventListener("hashchange", () =>
+    switchView(location.hash === "#idea" ? "idea" : "paper", false)
   );
 
   /* ---------- 小报：组合框（下拉 + 搜索结合） ---------- */
@@ -236,6 +246,106 @@
     localStorage.setItem(LS_KEY, JSON.stringify(arr));
   }
 
+  /* ---------- 云同步（GitHub 直连，令牌只存本机） ----------
+     设计取舍：纯静态站要写云端必须带凭证，方案是用户在设置里粘贴一个
+     fine-grained PAT（只授权本仓库 Contents 读写），存在本机 localStorage，
+     绝不写进代码/仓库。图片是 base64 太大，只同步文字，图片留本机。 */
+  const GH = {
+    repo: "momora0328/ad-case-library",
+    path: "data/ideas.json",
+    branch: "main",
+    tokenKey: "lehe_gh_token",
+  };
+  const ghToken = () => (localStorage.getItem(GH.tokenKey) || "").trim();
+  const ghSetToken = (t) => localStorage.setItem(GH.tokenKey, t);
+  const ghClearToken = () => localStorage.removeItem(GH.tokenKey);
+
+  const b64enc = (str) => btoa(unescape(encodeURIComponent(str)));
+  const b64dec = (b64) => decodeURIComponent(escape(atob((b64 || "").replace(/\n/g, ""))));
+
+  async function ghReadIdeas() {
+    const r = await fetch(
+      `https://api.github.com/repos/${GH.repo}/contents/${GH.path}?ref=${GH.branch}`,
+      {
+        headers: { Authorization: "token " + ghToken(), Accept: "application/vnd.github+json" },
+        cache: "no-store",
+      }
+    );
+    if (!r.ok) throw new Error("读取失败 HTTP " + r.status);
+    const j = await r.json();
+    let list = [];
+    try { list = JSON.parse(b64dec(j.content) || "[]"); } catch (e) { list = []; }
+    return { list: Array.isArray(list) ? list : [], sha: j.sha };
+  }
+
+  async function ghWriteIdeas(list, sha, msg) {
+    const body = {
+      message: msg || ("add idea " + new Date().toISOString().slice(0, 10)),
+      content: b64enc(JSON.stringify(list, null, 2)),
+      branch: GH.branch,
+    };
+    if (sha) body.sha = sha;
+    const r = await fetch(`https://api.github.com/repos/${GH.repo}/contents/${GH.path}`, {
+      method: "PUT",
+      headers: {
+        Authorization: "token " + ghToken(),
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(body),
+    });
+    if (!r.ok) {
+      const t = await r.text();
+      throw new Error("写入失败 HTTP " + r.status + " " + t.slice(0, 100));
+    }
+    return r.json();
+  }
+
+  /* 把本机待同步的 idea 推到云端（图片剔除，只同步文字+标签） */
+  async function pushLocalToCloud() {
+    if (!ghToken()) return { ok: false, reason: "未配置令牌" };
+    const local = loadIdeas();
+    const pending = local.filter((x) => !x.synced);
+    if (!pending.length) return { ok: true, pushed: 0 };
+    const { list: cloud, sha } = await ghReadIdeas();
+    const cloudIds = new Set(cloud.map((x) => x.id));
+    const toAdd = pending
+      .filter((x) => !cloudIds.has(x.id))
+      .map((x) => ({ ...x, images: [], synced: true }));
+    if (!toAdd.length) {
+      // 云端已存在，仅标记本地为已同步
+      pending.forEach((p) => (p.synced = true));
+      saveIdeas(local);
+      return { ok: true, pushed: 0 };
+    }
+    await ghWriteIdeas(
+      [...cloud, ...toAdd],
+      sha,
+      `idea: 新增 ${toAdd.length} 条（来自网站）`
+    );
+    // 标记已同步（保留本地带图版本，渲染时本地优先）
+    pending.forEach((p) => (p.synced = true));
+    saveIdeas(local);
+    return { ok: true, pushed: toAdd.length };
+  }
+
+  /* 从云端拉最新，更新内存中的 CLOUD_IDEAS 并重绘 */
+  async function pullCloudToLocal() {
+    if (!ghToken()) return { ok: false, reason: "未配置令牌" };
+    const { list } = await ghReadIdeas();
+    CLOUD_IDEAS = list;
+    renderIdeas();
+    return { ok: true, count: list.length };
+  }
+
+  /* 合并去重：同 id 时本机版本优先（可能带图） */
+  function mergeIdeas(cloud, local) {
+    const map = new Map();
+    cloud.forEach((x) => map.set(x.id, x));
+    local.forEach((x) => map.set(x.id, x));
+    return [...map.values()];
+  }
+
   const ideaGrid = document.getElementById("idea-grid");
   const ideaEmpty = document.getElementById("idea-empty");
   const ideaCats = document.getElementById("idea-cats");
@@ -251,7 +361,7 @@
   function renderIdeas() {
     const cat = ideaCats.querySelector(".chip.active").dataset.cat;
     const local = loadIdeas();
-    const all = [...CLOUD_IDEAS, ...local].sort((a, b) =>
+    const all = mergeIdeas(CLOUD_IDEAS, local).sort((a, b) =>
       b.createdAt.localeCompare(a.createdAt)
     );
     const list = cat === "all" ? all : all.filter((x) => x.category === cat);
@@ -357,7 +467,7 @@
       modal.classList.add("hidden");
     }
   });
-  saveBtn.addEventListener("click", () => {
+  saveBtn.addEventListener("click", async () => {
     const category = document.getElementById("idea-cat").value;
     const content = document.getElementById("idea-content").value.trim();
     const tags = document
@@ -378,12 +488,98 @@
       images: pendingImages.slice(),
       createdAt: new Date().toISOString().slice(0, 10),
       local: true,
+      synced: false,
     });
     saveIdeas(local);
+    const hadImages = pendingImages.length > 0;
     resetModal();
     modal.classList.add("hidden");
     renderIdeas();
+    // 已配置云同步：立刻推上去，换设备也能看到
+    if (ghToken()) {
+      setSyncState("syncing");
+      try {
+        await pushLocalToCloud();
+        await pullCloudToLocal();
+        setSyncState("ok", hadImages ? "已上云（图片只留在本机）" : "已上云");
+      } catch (e) {
+        setSyncState("error", e.message);
+      }
+    }
   });
+
+  /* ---------- 云同步设置面板 ---------- */
+  const syncBtn = document.getElementById("sync-btn");
+  const syncLabel = document.getElementById("sync-label");
+  const syncModal = document.getElementById("sync-modal");
+  const syncTokenInput = document.getElementById("sync-token");
+  const syncStatusEl = document.getElementById("sync-status");
+
+  function setSyncState(state, msg) {
+    syncBtn.classList.remove("s-ok", "s-syncing", "s-error");
+    if (state === "ok") {
+      syncBtn.classList.add("s-ok");
+      syncLabel.textContent = "已云同步";
+    } else if (state === "syncing") {
+      syncBtn.classList.add("s-syncing");
+      syncLabel.textContent = "同步中…";
+    } else if (state === "error") {
+      syncBtn.classList.add("s-error");
+      syncLabel.textContent = "同步失败";
+    } else {
+      syncLabel.textContent = "未云同步";
+    }
+    if (msg) syncStatusEl.textContent = msg;
+  }
+
+  syncBtn.addEventListener("click", () => {
+    syncTokenInput.value = ghToken();
+    syncStatusEl.textContent = "";
+    syncModal.classList.remove("hidden");
+  });
+  document.getElementById("sync-cancel").addEventListener("click", () => {
+    syncModal.classList.add("hidden");
+  });
+  syncModal.addEventListener("click", (e) => {
+    if (e.target === syncModal) syncModal.classList.add("hidden");
+  });
+
+  document.getElementById("sync-save").addEventListener("click", async () => {
+    const t = syncTokenInput.value.trim();
+    if (!t) {
+      syncStatusEl.textContent = "⚠️ 请先填入令牌";
+      return;
+    }
+    syncStatusEl.textContent = "正在测试连接…";
+    const old = ghToken();
+    ghSetToken(t);
+    try {
+      await ghReadIdeas();
+      syncStatusEl.textContent = "✅ 连接成功！以后记的 idea 会自动上云";
+      setSyncState("ok");
+      try {
+        await pushLocalToCloud();
+        await pullCloudToLocal();
+      } catch (e) {
+        /* 首次同步失败不影响连接判定 */
+      }
+      setTimeout(() => syncModal.classList.add("hidden"), 1400);
+    } catch (e) {
+      ghSetToken(old);
+      syncStatusEl.textContent =
+        "❌ 连接失败：" + e.message + "（确认令牌对 Contents 有 Read and write 权限）";
+      setSyncState("error");
+    }
+  });
+
+  document.getElementById("sync-clear").addEventListener("click", () => {
+    ghClearToken();
+    syncTokenInput.value = "";
+    syncStatusEl.textContent = "已清除，本机不再同步";
+    setSyncState("none");
+  });
+
+  setSyncState(ghToken() ? "ok" : "none");
 
   /* ---------- 初始渲染 ---------- */
   loadCases();
