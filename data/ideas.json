@@ -8,7 +8,10 @@
       "媒介",
       "记忆"
     ],
-    "createdAt": "2026-10-12"
+    "createdAt": "2026-10-12",
+    "images": [],
+    "synced": true,
+    "local": false
   },
   {
     "id": "seed-002",
@@ -18,7 +21,10 @@
       "饮料",
       "反套路"
     ],
-    "createdAt": "2026-10-10"
+    "createdAt": "2026-10-10",
+    "images": [],
+    "synced": true,
+    "local": false
   },
   {
     "id": "seed-003",
@@ -29,7 +35,10 @@
       "互动",
       "场景"
     ],
-    "createdAt": "2026-10-09"
+    "createdAt": "2026-10-09",
+    "images": [],
+    "synced": true,
+    "local": false
   },
   {
     "id": "seed-004",
@@ -40,10 +49,10 @@
       "空间",
       "示例"
     ],
-    "images": [
-      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/38450-1782314311.jpg"
-    ],
-    "createdAt": "2026-10-15"
+    "images": [],
+    "createdAt": "2026-10-15",
+    "synced": true,
+    "local": false
   },
   {
     "id": "wx-20261015-01",
@@ -53,7 +62,10 @@
       "广告",
       "生活"
     ],
-    "createdAt": "2026-10-15"
+    "createdAt": "2026-10-15",
+    "images": [],
+    "synced": true,
+    "local": false
   },
   {
     "id": "wx-20261015-02",
@@ -63,7 +75,10 @@
       "双关",
       "文案方法"
     ],
-    "createdAt": "2026-10-15"
+    "createdAt": "2026-10-15",
+    "images": [],
+    "synced": true,
+    "local": false
   },
   {
     "id": "wx-20261015-03",
@@ -73,7 +88,10 @@
       "广告",
       "情绪"
     ],
-    "createdAt": "2026-10-15"
+    "createdAt": "2026-10-15",
+    "images": [],
+    "synced": true,
+    "local": false
   },
   {
     "id": "wx-20261015-04",
@@ -84,7 +102,10 @@
       "吃饭",
       "打工人"
     ],
-    "createdAt": "2026-10-15"
+    "createdAt": "2026-10-15",
+    "images": [],
+    "synced": true,
+    "local": false
   },
   {
     "id": "local_1797298127672",
@@ -93,7 +114,7 @@
     "tags": [],
     "images": [],
     "createdAt": "2026-12-15",
-    "local": true,
+    "local": false,
     "synced": true
   },
   {
@@ -103,7 +124,7 @@
     "tags": [],
     "images": [],
     "createdAt": "2026-12-15",
-    "local": true,
+    "local": false,
     "synced": true
   },
   {
@@ -113,7 +134,7 @@
     "tags": [],
     "images": [],
     "createdAt": "2026-12-15",
-    "local": true,
+    "local": false,
     "synced": true
   },
   {
@@ -123,7 +144,7 @@
     "tags": [],
     "images": [],
     "createdAt": "2026-12-15",
-    "local": true,
+    "local": false,
     "synced": true
   },
   {
@@ -133,7 +154,7 @@
     "tags": [],
     "images": [],
     "createdAt": "2026-12-15",
-    "local": true,
+    "local": false,
     "synced": true
   },
   {
@@ -143,7 +164,7 @@
     "tags": [],
     "images": [],
     "createdAt": "2026-12-15",
-    "local": true,
+    "local": false,
     "synced": true
   },
   {
@@ -153,7 +174,7 @@
     "tags": [],
     "images": [],
     "createdAt": "2026-12-15",
-    "local": true,
+    "local": false,
     "synced": true
   },
   {
@@ -163,7 +184,7 @@
     "tags": [],
     "images": [],
     "createdAt": "2026-12-15",
-    "local": true,
+    "local": false,
     "synced": true
   },
   {
@@ -173,7 +194,7 @@
     "tags": [],
     "images": [],
     "createdAt": "2026-12-15",
-    "local": true,
+    "local": false,
     "synced": true
   },
   {
@@ -183,7 +204,7 @@
     "tags": [],
     "images": [],
     "createdAt": "2026-12-15",
-    "local": true,
+    "local": false,
     "synced": true
   },
   {
@@ -193,7 +214,7 @@
     "tags": [],
     "images": [],
     "createdAt": "2026-12-15",
-    "local": true,
+    "local": false,
     "synced": true
   },
   {
@@ -203,7 +224,7 @@
     "tags": [],
     "images": [],
     "createdAt": "2026-12-15",
-    "local": true,
+    "local": false,
     "synced": true
   },
   {
@@ -213,7 +234,7 @@
     "tags": [],
     "images": [],
     "createdAt": "2026-12-15",
-    "local": true,
+    "local": false,
     "synced": true
   },
   {
@@ -223,7 +244,7 @@
     "tags": [],
     "images": [],
     "createdAt": "2026-12-15",
-    "local": true,
+    "local": false,
     "synced": true
   },
   {
@@ -233,7 +254,7 @@
     "tags": [],
     "images": [],
     "createdAt": "2026-12-15",
-    "local": true,
+    "local": false,
     "synced": true
   },
   {
@@ -243,7 +264,7 @@
     "tags": [],
     "images": [],
     "createdAt": "2026-12-15",
-    "local": true,
+    "local": false,
     "synced": true
   },
   {
@@ -253,7 +274,7 @@
     "tags": [],
     "images": [],
     "createdAt": "2026-12-15",
-    "local": true,
+    "local": false,
     "synced": true
   },
   {
@@ -263,7 +284,7 @@
     "tags": [],
     "images": [],
     "createdAt": "2026-12-15",
-    "local": true,
+    "local": false,
     "synced": true
   },
   {
@@ -273,7 +294,7 @@
     "tags": [],
     "images": [],
     "createdAt": "2026-12-15",
-    "local": true,
+    "local": false,
     "synced": true
   },
   {
@@ -283,7 +304,7 @@
     "tags": [],
     "images": [],
     "createdAt": "2026-12-15",
-    "local": true,
+    "local": false,
     "synced": true
   },
   {
@@ -293,7 +314,7 @@
     "tags": [],
     "images": [],
     "createdAt": "2026-12-15",
-    "local": true,
+    "local": false,
     "synced": true
   },
   {
@@ -303,7 +324,7 @@
     "tags": [],
     "images": [],
     "createdAt": "2026-12-15",
-    "local": true,
+    "local": false,
     "synced": true
   },
   {
@@ -313,7 +334,7 @@
     "tags": [],
     "images": [],
     "createdAt": "2026-12-15",
-    "local": true,
+    "local": false,
     "synced": true
   },
   {
@@ -323,7 +344,7 @@
     "tags": [],
     "images": [],
     "createdAt": "2026-12-15",
-    "local": true,
+    "local": false,
     "synced": true
   },
   {
@@ -333,7 +354,7 @@
     "tags": [],
     "images": [],
     "createdAt": "2026-12-15",
-    "local": true,
+    "local": false,
     "synced": true
   },
   {
@@ -343,7 +364,17 @@
     "tags": [],
     "images": [],
     "createdAt": "2026-12-15",
-    "local": true,
+    "local": false,
+    "synced": true
+  },
+  {
+    "id": "local_1797301449203",
+    "category": "胡思乱想",
+    "content": "网友分享：我毕业那年学校和泡泡玛特联名 每个毕业生送了一个盲盒 应该叫明盒因为没有包装也没有卡片",
+    "tags": [],
+    "images": [],
+    "createdAt": "2026-12-15",
+    "local": false,
     "synced": true
   }
 ]
