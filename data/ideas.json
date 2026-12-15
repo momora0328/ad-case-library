@@ -255,5 +255,15 @@
     "createdAt": "2026-12-15",
     "local": true,
     "synced": true
+  },
+  {
+    "id": "local_1797298694427",
+    "category": "胡思乱想",
+    "content": "天气预报，爱情有心情预报",
+    "tags": [],
+    "images": [],
+    "createdAt": "2026-12-15",
+    "local": true,
+    "synced": true
   }
 ]
