@@ -285,5 +285,15 @@
     "createdAt": "2026-12-15",
     "local": true,
     "synced": true
+  },
+  {
+    "id": "local_1797298755836",
+    "category": "洞察",
+    "content": "你要观世界，才会有世界观",
+    "tags": [],
+    "images": [],
+    "createdAt": "2026-12-15",
+    "local": true,
+    "synced": true
   }
 ]
