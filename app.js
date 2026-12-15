@@ -383,10 +383,16 @@
 
   /* 合并去重：同 id 时本机版本优先（可能带图）；带 deleted 标记的是"删除墓碑"，用于没配令牌时也能记住删掉了哪条云端 idea */
   function mergeIdeas(cloud, local) {
+    // 删除墓碑最高优先级：被标记删除的 id，无论云端还是本机版本都不显示。
+    // （否则"本机版本优先"会让原条目盖过墓碑，导致点了删除却删不掉）
     const deleted = new Set(local.filter((x) => x.deleted).map((x) => x.id));
     const map = new Map();
     cloud.forEach((x) => { if (!deleted.has(x.id)) map.set(x.id, x); });
-    local.forEach((x) => { if (!x.deleted) map.set(x.id, x); });
+    local.forEach((x) => {
+      if (x.deleted) return;          // 墓碑本身不渲染
+      if (deleted.has(x.id)) return;  // 被标记删除的本机原条目，也排除
+      map.set(x.id, x);
+    });
     return [...map.values()];
   }
 
