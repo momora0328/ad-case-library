@@ -213,7 +213,9 @@
     const maxDate = (arr) => {
       let m = "";
       for (const it of arr) {
-        const d = (it && (it.added_at || it.date || it.createdAt || it.updatedAt)) || "";
+        // updatedAt 优先：idea 同步后会刷新它，用来识别"哪份镜像含最新图片/改动"
+        // cases 没有 updatedAt，会自然回退到 added_at/date
+        const d = (it && (it.updatedAt || it.added_at || it.date || it.createdAt)) || "";
         if (typeof d === "string" && d > m) m = d;
       }
       return m;
@@ -382,34 +384,43 @@
   }
 
   /* 合并去重：同 id 时本机版本优先（可能带图）；带 deleted 标记的是"删除墓碑"，用于没配令牌时也能记住删掉了哪条云端 idea */
+  /* 合并去重 —— 云端是唯一真相源，所有设备看到完全一致的内容（含图片）。
+     优先级：删除墓碑 > 本机未同步草稿(synced:false) > 云端版本。
+     - 正常设备都用云端版本渲染（带图、带内容）→ 视觉完全统一。
+     - 本机刚改但还没上云的草稿临时覆盖云端，上云成功后草稿会被清掉。
+     - 没配令牌时草稿留在本机（仅本机可见），界面会明确提示。 */
   function mergeIdeas(cloud, local) {
-    // 删除墓碑最高优先级：被标记删除的 id，无论云端还是本机版本都不显示。
-    // （否则"本机版本优先"会让原条目盖过墓碑，导致点了删除却删不掉）
     const deleted = new Set(local.filter((x) => x.deleted).map((x) => x.id));
     const map = new Map();
     cloud.forEach((x) => { if (!deleted.has(x.id)) map.set(x.id, x); });
     local.forEach((x) => {
       if (x.deleted) return;          // 墓碑本身不渲染
-      if (deleted.has(x.id)) return;  // 被标记删除的本机原条目，也排除
-      map.set(x.id, x);
+      if (deleted.has(x.id)) return;  // 被标记删除的条目，云端/本机都排除
+      // 只有"未同步草稿"才覆盖云端；已同步的本机副本不再覆盖（避免旧图盖掉云端新图）
+      if (x.synced === false) map.set(x.id, x);
+      else if (!map.has(x.id)) map.set(x.id, x); // 云端没有=纯本机历史条目
     });
     return [...map.values()];
   }
 
-  /* 把"本地+云端"合并后的完整列表整体写回云端（图片剔除）。
-     新增/编辑/删除都走这条路，保证三种操作都能跨设备同步。 */
+  /* 把"本地+云端"合并后的完整列表整体写回云端。
+     路线B：图片压缩后一起上云（不再剔除），所有设备读到同一份含图数据。
+     新增/编辑/删除都走这条路，保证三种操作都跨设备同步、视觉一致。 */
   async function syncFullToCloud(msg) {
     if (!ghToken()) return { ok: false, reason: "未配置令牌" };
     const { list: cloud, sha } = await ghReadIdeas();
     const local = loadIdeas();
+    const stamp = new Date().toISOString();
     const merged = mergeIdeas(cloud, local).map((x) => ({
-      ...x, images: [], synced: true, local: false,
+      ...x,
+      synced: true,
+      local: false,
+      updatedAt: stamp, // 统一时间戳：让四源并发拉取能挑出最新含图的那份
     }));
     await ghWriteIdeas(merged, sha, msg);
     CLOUD_IDEAS = merged;
-    // 本地保留带图版本，但抹掉墓碑（已真正删掉）、标记已同步
-    const keptLocal = local.filter((x) => !x.deleted).map((x) => ({ ...x, synced: true }));
-    saveIdeas(keptLocal);
+    // 上云成功后清空本机草稿：图片已在云端，本机不再重复存（省空间、避免旧图盖新图）
+    saveIdeas([]);
     renderIdeas();
     return { ok: true };
   }
@@ -552,7 +563,9 @@
     document.getElementById("idea-cat").value = found.category || "文案";
     document.getElementById("idea-content").value = found.content || "";
     document.getElementById("idea-tags").value = (found.tags || []).join(", ");
-    // 图片不预填（base64 太大且云端本来就没有），编辑时可不改图
+    // 路线B：图片已在云端，编辑时预填原图（可删可加），不再丢失
+    pendingImages = (found.images || []).slice();
+    renderPreview();
     modal.classList.remove("hidden");
   }
 
@@ -567,10 +580,13 @@
       setSyncState("syncing");
       try {
         await syncFullToCloud("idea: 删除一条");
-        setSyncState("ok", "已删除并同步到云端");
+        setSyncState("ok", "已从所有设备删除");
       } catch (e) {
-        setSyncState("error", "本地已删，云端同步失败：" + e.message);
+        setSyncState("error", "本机已删，云端同步失败：" + e.message);
       }
+    } else {
+      setSyncState("none", "仅本机删除，云端还在（换设备会重新出现）");
+      alert("已从这台设备隐藏。⚠️ 未开云同步，云端那条还在，换设备会重新出现。配置云同步后删除才会真正同步。");
     }
   }
   function closeModal() {
@@ -599,16 +615,16 @@
     const local = loadIdeas();
     const now = new Date().toISOString().slice(0, 10);
     if (editingId) {
-      // 编辑：更新同 id 条目（保留原 createdAt），图片若没重传则沿用旧的
+      // 编辑：从"云端+本机"合并视图找原条目（上云后本机已清空，必须从云端取图片）
+      const old = mergeIdeas(CLOUD_IDEAS, local).find((x) => x.id === editingId) || null;
       const idx = local.findIndex((x) => x.id === editingId);
-      const old = idx >= 0 ? local[idx] : null;
       const updated = {
         ...(old || {}),
         id: editingId,
         category,
         content,
         tags,
-        images: pendingImages.length ? pendingImages.slice() : old?.images || [],
+        images: pendingImages.slice(), // pendingImages 已在 openEdit 预填原图，可删可加
         createdAt: old?.createdAt || now,
         local: true,
         synced: false,
@@ -635,15 +651,19 @@
     resetModal();
     modal.classList.add("hidden");
     renderIdeas();
-    // 已配置云同步：立刻推上去，换设备也能看到
+    // 已配置云同步：立刻推上去（含图片），所有设备都能看到
     if (ghToken()) {
       setSyncState("syncing");
       try {
         await syncFullToCloud("idea: " + (wasEdit ? "编辑一条" : "新增一条"));
-        setSyncState("ok", hadImages ? "已上云（图片只留在本机）" : "已上云");
+        setSyncState("ok", hadImages ? "已上云（含图片，所有设备可见）" : "已上云，所有设备可见");
       } catch (e) {
         setSyncState("error", "本地已保存，云端同步失败：" + e.message);
       }
+    } else {
+      // 路线B关键提醒：没令牌就只存本机，明确告诉 momo 换设备看不到
+      alert("已存到这台设备。⚠️ 当前未开启云同步，换设备看不到这条。点左上角「未云同步」配置一次即可永久跨设备同步。");
+      setSyncState("none", "仅存本机，换设备看不到");
     }
   });
 
@@ -694,15 +714,18 @@
     ghSetToken(t);
     try {
       await ghReadIdeas();
-      syncStatusEl.textContent = "✅ 连接成功！以后记的 idea 会自动上云";
+      syncStatusEl.textContent = "✅ 连接成功！正在把本机内容（含图片）上传到云端…";
       setSyncState("ok");
       try {
-        await pushLocalToCloud();
-        await pullCloudToLocal();
+        // 首次配置：把本机积累的草稿（含图片）整体并入云端，所有设备统一
+        await syncFullToCloud("idea: 首次启用云同步（含图片）");
+        syncStatusEl.textContent = "✅ 已连接并同步完成！以后所有改动自动上云，各设备一致";
       } catch (e) {
-        /* 首次同步失败不影响连接判定 */
+        // 同步失败不影响连接判定，下拉云端内容兜底
+        syncStatusEl.textContent = "✅ 已连接（首次上传失败：" + e.message + "）";
+        await pullCloudToLocal();
       }
-      setTimeout(() => syncModal.classList.add("hidden"), 1400);
+      setTimeout(() => syncModal.classList.add("hidden"), 1800);
     } catch (e) {
       ghSetToken(old);
       syncStatusEl.textContent =
