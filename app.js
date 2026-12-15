@@ -243,7 +243,50 @@
     }
   }
   function saveIdeas(arr) {
-    localStorage.setItem(LS_KEY, JSON.stringify(arr));
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify(arr));
+      return true;
+    } catch (e) {
+      // 本地存储约 5MB 上限：图片（base64）太大时会撑爆。
+      // 兜底：先尝试丢掉图片只保文字，再不行就明确告诉用户，绝不静默失败。
+      try {
+        const slim = arr.map((x) => ({ ...x, images: [] }));
+        localStorage.setItem(LS_KEY, JSON.stringify(slim));
+        alert("图片太大存不下，已帮你只保存文字（这次图片没留住）。下次配图请用小一点的图片～");
+        return true;
+      } catch (e2) {
+        alert("本地存储满了，这条没能保存。可以先删掉几条带图的旧 idea 再试～");
+        return false;
+      }
+    }
+  }
+
+  /* 图片压缩：手机原图往往几 MB，base64 后直接撑爆 localStorage。
+     统一压到最长边 1400px、JPEG 0.82，体积通常降到几百 KB；GIF 保持原样避免丢失动效。 */
+  function compressImage(dataUrl, maxSide, quality) {
+    return new Promise((resolve) => {
+      if (dataUrl.startsWith("data:image/gif")) return resolve(dataUrl);
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width, h = img.height;
+        if (w > maxSide || h > maxSide) {
+          const r = Math.min(maxSide / w, maxSide / h);
+          w = Math.round(w * r);
+          h = Math.round(h * r);
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        try {
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        } catch (e) {
+          resolve(dataUrl);
+        }
+      };
+      img.onerror = () => resolve(dataUrl);
+      img.src = dataUrl;
+    });
   }
 
   /* ---------- 云同步（GitHub 直连，令牌只存本机） ----------
@@ -338,12 +381,31 @@
     return { ok: true, count: list.length };
   }
 
-  /* 合并去重：同 id 时本机版本优先（可能带图） */
+  /* 合并去重：同 id 时本机版本优先（可能带图）；带 deleted 标记的是"删除墓碑"，用于没配令牌时也能记住删掉了哪条云端 idea */
   function mergeIdeas(cloud, local) {
+    const deleted = new Set(local.filter((x) => x.deleted).map((x) => x.id));
     const map = new Map();
-    cloud.forEach((x) => map.set(x.id, x));
-    local.forEach((x) => map.set(x.id, x));
+    cloud.forEach((x) => { if (!deleted.has(x.id)) map.set(x.id, x); });
+    local.forEach((x) => { if (!x.deleted) map.set(x.id, x); });
     return [...map.values()];
+  }
+
+  /* 把"本地+云端"合并后的完整列表整体写回云端（图片剔除）。
+     新增/编辑/删除都走这条路，保证三种操作都能跨设备同步。 */
+  async function syncFullToCloud(msg) {
+    if (!ghToken()) return { ok: false, reason: "未配置令牌" };
+    const { list: cloud, sha } = await ghReadIdeas();
+    const local = loadIdeas();
+    const merged = mergeIdeas(cloud, local).map((x) => ({
+      ...x, images: [], synced: true, local: false,
+    }));
+    await ghWriteIdeas(merged, sha, msg);
+    CLOUD_IDEAS = merged;
+    // 本地保留带图版本，但抹掉墓碑（已真正删掉）、标记已同步
+    const keptLocal = local.filter((x) => !x.deleted).map((x) => ({ ...x, synced: true }));
+    saveIdeas(keptLocal);
+    renderIdeas();
+    return { ok: true };
   }
 
   const ideaGrid = document.getElementById("idea-grid");
@@ -384,11 +446,19 @@
               .join("")}</div>`
           : "";
       el.innerHTML = `
-        <span class="idea-cat" style="background:${catColors[x.category] || "#FF2442"}">${x.category}</span>
+        <div class="idea-topbar">
+          <span class="idea-cat" style="background:${catColors[x.category] || "#FF2442"}">${x.category}</span>
+          <span class="idea-tools">
+            <button class="idea-tool idea-edit" data-id="${escapeHtml(x.id)}" title="编辑">✎</button>
+            <button class="idea-tool idea-del" data-id="${escapeHtml(x.id)}" title="删除">🗑</button>
+          </span>
+        </div>
         <div class="idea-content">${escapeHtml(x.content)}</div>
         ${imgs}
         ${tags ? `<div class="idea-tags">${tags}</div>` : ""}
         <div class="idea-date">${x.createdAt || ""}${x.local ? " · 本地新增" : ""}</div>`;
+      el.querySelector(".idea-edit").addEventListener("click", () => openEdit(x.id));
+      el.querySelector(".idea-del").addEventListener("click", () => deleteIdea(x.id));
       ideaGrid.appendChild(el);
     });
   }
@@ -436,8 +506,10 @@
   imgInput.addEventListener("change", () => {
     [...imgInput.files].forEach((f) => {
       const reader = new FileReader();
-      reader.onload = (e) => {
-        pendingImages.push(e.target.result);
+      reader.onload = async (e) => {
+        // 先压缩再存，避免大图撑爆本地存储导致"保存没反应"
+        const compressed = await compressImage(e.target.result, 1400, 0.82);
+        pendingImages.push(compressed);
         renderPreview();
       };
       reader.readAsDataURL(f);
@@ -453,19 +525,58 @@
     document.getElementById("idea-tags").value = "";
   }
 
+  let editingId = null; // null=新建；否则=正在编辑的 idea id
+
   openBtn.addEventListener("click", () => {
+    editingId = null;
+    document.querySelector("#modal h3").textContent = "新建 idea";
+    document.getElementById("idea-save").textContent = "保存";
     resetModal();
     modal.classList.remove("hidden");
   });
-  cancelBtn.addEventListener("click", () => {
+
+  /* 编辑：把某条 idea 的内容预填进弹窗，保存时更新同 id 条目而非新增 */
+  function openEdit(id) {
+    const found = mergeIdeas(CLOUD_IDEAS, loadIdeas()).find((x) => x.id === id);
+    if (!found) return;
+    editingId = id;
+    document.querySelector("#modal h3").textContent = "编辑 idea";
+    document.getElementById("idea-save").textContent = "保存修改";
+    resetModal();
+    document.getElementById("idea-cat").value = found.category || "文案";
+    document.getElementById("idea-content").value = found.content || "";
+    document.getElementById("idea-tags").value = (found.tags || []).join(", ");
+    // 图片不预填（base64 太大且云端本来就没有），编辑时可不改图
+    modal.classList.remove("hidden");
+  }
+
+  /* 删除：二次确认，本地+云端同 id 一起移除 */
+  async function deleteIdea(id) {
+    if (!confirm("确定删除这条 idea 吗？删除后无法恢复哦～")) return;
+    const local = loadIdeas();
+    local.push({ id: id, deleted: true, synced: false }); // 墓碑：确保云端这条也被删
+    saveIdeas(local);
+    renderIdeas();
+    if (ghToken()) {
+      setSyncState("syncing");
+      try {
+        await syncFullToCloud("idea: 删除一条");
+        setSyncState("ok", "已删除并同步到云端");
+      } catch (e) {
+        setSyncState("error", "本地已删，云端同步失败：" + e.message);
+      }
+    }
+  }
+  function closeModal() {
+    editingId = null;
+    document.querySelector("#modal h3").textContent = "新建 idea";
+    document.getElementById("idea-save").textContent = "保存";
     resetModal();
     modal.classList.add("hidden");
-  });
+  }
+  cancelBtn.addEventListener("click", closeModal);
   modal.addEventListener("click", (e) => {
-    if (e.target === modal) {
-      resetModal();
-      modal.classList.add("hidden");
-    }
+    if (e.target === modal) closeModal();
   });
   saveBtn.addEventListener("click", async () => {
     const category = document.getElementById("idea-cat").value;
@@ -480,18 +591,41 @@
       return;
     }
     const local = loadIdeas();
-    local.push({
-      id: "local_" + Date.now(),
-      category,
-      content,
-      tags,
-      images: pendingImages.slice(),
-      createdAt: new Date().toISOString().slice(0, 10),
-      local: true,
-      synced: false,
-    });
-    saveIdeas(local);
+    const now = new Date().toISOString().slice(0, 10);
+    if (editingId) {
+      // 编辑：更新同 id 条目（保留原 createdAt），图片若没重传则沿用旧的
+      const idx = local.findIndex((x) => x.id === editingId);
+      const old = idx >= 0 ? local[idx] : null;
+      const updated = {
+        ...(old || {}),
+        id: editingId,
+        category,
+        content,
+        tags,
+        images: pendingImages.length ? pendingImages.slice() : old?.images || [],
+        createdAt: old?.createdAt || now,
+        local: true,
+        synced: false,
+      };
+      if (idx >= 0) local[idx] = updated;
+      else local.push(updated);
+    } else {
+      local.push({
+        id: "local_" + Date.now(),
+        category,
+        content,
+        tags,
+        images: pendingImages.slice(),
+        createdAt: now,
+        local: true,
+        synced: false,
+      });
+    }
+    // saveIdeas 超限时内部会提示，返回 false 表示没存下 → 别关弹窗，让用户重试
+    if (saveIdeas(local) === false) return;
     const hadImages = pendingImages.length > 0;
+    const wasEdit = !!editingId;
+    editingId = null;
     resetModal();
     modal.classList.add("hidden");
     renderIdeas();
@@ -499,11 +633,10 @@
     if (ghToken()) {
       setSyncState("syncing");
       try {
-        await pushLocalToCloud();
-        await pullCloudToLocal();
+        await syncFullToCloud("idea: " + (wasEdit ? "编辑一条" : "新增一条"));
         setSyncState("ok", hadImages ? "已上云（图片只留在本机）" : "已上云");
       } catch (e) {
-        setSyncState("error", e.message);
+        setSyncState("error", "本地已保存，云端同步失败：" + e.message);
       }
     }
   });
