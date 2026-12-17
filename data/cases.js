@@ -1,5 +1,131 @@
 window.CASES = [
   {
+    "id": "auto-20261217-1",
+    "title": "央视新闻年度视频：2026即将通关，请玩家及时存档",
+    "advertiser": "央视新闻年度视频",
+    "agency": "",
+    "campaignType": "最新案例",
+    "summary": "亲爱的“地球Online”玩家：央视新闻携手小红书，将2026那些温暖向阳的瞬间，集合成通关短片。愿每一位认真生活的你，带着热爱与善意，在2027年解锁更多精彩！",
+    "images": [
+      "https://resource.meihua.info/FosNsTG-27fZSbfdjEskPoZeZU0D"
+    ],
+    "source": "梅花网",
+    "award": "",
+    "priority": false,
+    "url": "https://www.meihua.info/shots/7138996511949824",
+    "date": "2026-12-17",
+    "added_at": "2026-12-17",
+    "score": 26
+  },
+  {
+    "id": "auto-20261217-2",
+    "title": "去年最暖心的圣诞广告，带着治愈续集回归！",
+    "advertiser": "",
+    "agency": "",
+    "campaignType": "最新案例",
+    "summary": "去年，法国连锁超市 Intermarche 用「一只狼决定开始吃素」的治愈童话，感动了无数观众。广告上线仅三周就斩获全球超 10 亿次播放，成为现象级圣诞营销作品。 今年圣诞季，这个饱受好评的系列再度回归，原班制作团队悉数操刀，还解锁了可可爱爱的新角色。 前作里曾处处受排挤的「素食狼」，这一次完成了身份的彻底反转，成为了一只走失小狼崽的照护者。他想把自己的生活理念传递给这个好动的小家伙，但这场「饮",
+    "images": [
+      "https://resource.meihua.info/Fl1GBmcO3Nzq3_tGQq8OC5ule-Mc"
+    ],
+    "source": "梅花网",
+    "award": "",
+    "priority": false,
+    "url": "https://www.meihua.info/shots/7138898586223616",
+    "date": "2026-12-17",
+    "added_at": "2026-12-17",
+    "score": 26
+  },
+  {
+    "id": "sb-29256",
+    "title": "肯德基投靠「复联」反派了？",
+    "advertiser": "肯德基",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "全世界倒数第一最有食欲的套餐！",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/210618-oVoKPNT5k4t5tazO.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29256",
+    "date": "2026-12-17",
+    "added_at": "2026-12-17",
+    "score": 25
+  },
+  {
+    "id": "sb-29261",
+    "title": "沃尔玛推出《简单报》同名播客",
+    "advertiser": "",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "可以听的「简单报」，用声音打开商品背后的世界。",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/198246-lZj2UnOmiK74V2WS.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29261",
+    "date": "2026-12-17",
+    "added_at": "2026-12-17",
+    "score": 25
+  },
+  {
+    "id": "auto-20261217-3",
+    "title": "爱马仕呈现充满想象力的冬日故事",
+    "advertiser": "",
+    "agency": "",
+    "campaignType": "最新案例",
+    "summary": "爱马仕以经典产品，演绎奇思妙想的冬日故事。",
+    "images": [
+      "https://resource.meihua.info/Fl1GBmcO3Nzq3_tGQq8OC5ule-Mc"
+    ],
+    "source": "梅花网",
+    "award": "",
+    "priority": false,
+    "url": "https://www.meihua.info/shots/7139051904107520",
+    "date": "2026-12-16",
+    "added_at": "2026-12-17",
+    "score": 26
+  },
+  {
+    "id": "sb-29236",
+    "title": "宜家用一张「拥抱」海报送别 Punch",
+    "advertiser": "宜家",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "No goodbyes. Just hugs.",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/210618-zf8EOpozuEpSzXOA.png?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29236",
+    "date": "2026-12-16",
+    "added_at": "2026-12-17",
+    "score": 25
+  },
+  {
+    "id": "sb-29250",
+    "title": "幸运咖 × 小王子坠入浪漫星球",
+    "advertiser": "幸运咖",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "每一个人，都能找到属于自己的星星",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/198246-m2qdochypnIoUMnJ.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29250",
+    "date": "2026-12-16",
+    "added_at": "2026-12-17",
+    "score": 25
+  },
+  {
     "id": "auto-20261215-1",
     "title": "谷粒多扛扛扛恒源祥羊羊羊 跨界联名，暖乎过冬",
     "advertiser": "恒源祥",
