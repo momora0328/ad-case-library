@@ -318,9 +318,31 @@
     );
     if (!r.ok) throw new Error("读取失败 HTTP " + r.status);
     const j = await r.json();
+    let raw = "";
+    if (j.content && j.encoding === "base64") {
+      raw = b64dec(j.content);
+    } else if (j.sha) {
+      // ⚠️ GitHub Contents API 对 >1MB 的文件不返回 content（encoding:none）。
+      // 此时必须走 git blobs 接口拿内容，绝不能把"读不到"当成"云端是空的"，
+      // 否则会用本机少量数据覆盖掉云端全部（2026-12-18 事故根因）。
+      const rb = await fetch(
+        `https://api.github.com/repos/${GH.repo}/git/blobs/${j.sha}`,
+        {
+          headers: { Authorization: "token " + ghToken(), Accept: "application/vnd.github+json" },
+          cache: "no-store",
+        }
+      );
+      if (!rb.ok) throw new Error("读取大文件失败 HTTP " + rb.status);
+      const jb = await rb.json();
+      raw = b64dec(jb.content || "");
+    }
     let list = [];
-    try { list = JSON.parse(b64dec(j.content) || "[]"); } catch (e) { list = []; }
-    return { list: Array.isArray(list) ? list : [], sha: j.sha };
+    try {
+      list = JSON.parse(raw || "[]");
+    } catch (e) {
+      throw new Error("云端数据解析失败，已中止（不覆盖云端）");
+    }
+    return { list: Array.isArray(list) ? list : [], sha: j.sha, size: j.size || 0 };
   }
 
   async function ghWriteIdeas(list, sha, msg) {
@@ -408,7 +430,11 @@
      新增/编辑/删除都走这条路，保证三种操作都跨设备同步、视觉一致。 */
   async function syncFullToCloud(msg) {
     if (!ghToken()) return { ok: false, reason: "未配置令牌" };
-    const { list: cloud, sha } = await ghReadIdeas();
+    const { list: cloud, sha, size } = await ghReadIdeas();
+    // 防覆盖保险：文件明明有内容(size>2)但读出来是空列表 → 说明读取异常，拒绝写入
+    if (size > 2 && cloud.length === 0) {
+      throw new Error("云端读取异常（文件有内容却读到空列表），已中止写入以防覆盖");
+    }
     const local = loadIdeas();
     const stamp = new Date().toISOString();
     const merged = mergeIdeas(cloud, local).map((x) => ({
@@ -417,6 +443,10 @@
       local: false,
       updatedAt: stamp, // 统一时间戳：让四源并发拉取能挑出最新含图的那份
     }));
+    // 第二道保险：合并后条数比云端原有骤减超过一半，且不是明确的批量删除 → 中止
+    if (cloud.length >= 5 && merged.length < cloud.length / 2) {
+      throw new Error("数据量异常减少（" + cloud.length + "→" + merged.length + "），已中止写入");
+    }
     await ghWriteIdeas(merged, sha, msg);
     CLOUD_IDEAS = merged;
     // 上云成功后清空本机草稿：图片已在云端，本机不再重复存（省空间、避免旧图盖新图）
