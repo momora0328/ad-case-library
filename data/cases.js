@@ -1,5 +1,95 @@
 window.CASES = [
   {
+    "id": "auto-20261221-1",
+    "title": "爱慕：浪送千重运，海纳万里福",
+    "advertiser": "爱慕",
+    "agency": "",
+    "campaignType": "最新案例",
+    "summary": "爱慕发布开运「乘浪四海」系列 将海洋的祝福，凝结成为好运的符号，放在最贴近身体的地方。 顺顺当当，便是心安。",
+    "images": [
+      "https://resource.meihua.info/FosNsTG-27fZSbfdjEskPoZeZU0D"
+    ],
+    "source": "梅花网",
+    "award": "",
+    "priority": false,
+    "url": "https://www.meihua.info/shots/7144560946955264",
+    "date": "2026-12-21",
+    "added_at": "2026-12-21",
+    "score": 26
+  },
+  {
+    "id": "auto-20261221-2",
+    "title": "智界三周年：把寻常的每时每刻，过成自己的「大日子」",
+    "advertiser": "智界三周年",
+    "agency": "",
+    "campaignType": "最新案例",
+    "summary": "智界三周年之际，携手新世相发布纪念影片 想邀请你一起，为每个寻常的“大日子”，举行一场正式的庆祝。",
+    "images": [
+      "https://resource.meihua.info/FosNsTG-27fZSbfdjEskPoZeZU0D"
+    ],
+    "source": "梅花网",
+    "award": "",
+    "priority": false,
+    "url": "https://www.meihua.info/shots/7144538067059712",
+    "date": "2026-12-21",
+    "added_at": "2026-12-21",
+    "score": 26
+  },
+  {
+    "id": "sb-29282",
+    "title": "20 块钱吃不了盖饭，但可以吃 6 个肯德基的蛋挞！",
+    "advertiser": "肯德基",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "20 块钱，你会做出怎样的选择？我要吃肯德基葡式蛋挞！",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/198246-I_pWXXCPZSR0cYJG.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29282",
+    "date": "2026-12-21",
+    "added_at": "2026-12-21",
+    "score": 25
+  },
+  {
+    "id": "sb-29284",
+    "title": "蔡徐坤成为马爹利全球品牌代言人",
+    "advertiser": "",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "共同开启马爹利百年传奇新篇章。",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/38450-SQCfD-hQcTPEHOMZ.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29284",
+    "date": "2026-12-21",
+    "added_at": "2026-12-21",
+    "score": 25
+  },
+  {
+    "id": "sb-29274",
+    "title": "昂跑发布 2027 羊年限定系列",
+    "advertiser": "",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "新年，像羊一样出发",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/24325-h36Rx7t-oJhzjpr9.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29274",
+    "date": "2026-12-21",
+    "added_at": "2026-12-21",
+    "score": 25
+  },
+  {
     "id": "sb-29260",
     "title": "小宇宙发布 2026 年度词语「真实」",
     "advertiser": "",
