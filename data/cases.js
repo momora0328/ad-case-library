@@ -1,5 +1,113 @@
 window.CASES = [
   {
+    "id": "auto-20261223-1",
+    "title": "怡宝2026年度视频：致纯粹美好的怡年",
+    "advertiser": "怡宝",
+    "agency": "",
+    "campaignType": "最新案例",
+    "summary": "年关将至，怡宝想把这一年的美好再送你一遍 愿这份纯粹陪你走进2027，让新的一年美好如宝！",
+    "images": [
+      "https://resource.meihua.info/FosNsTG-27fZSbfdjEskPoZeZU0D"
+    ],
+    "source": "梅花网",
+    "award": "",
+    "priority": false,
+    "url": "https://www.meihua.info/shots/7147395067741184",
+    "date": "2026-12-23",
+    "added_at": "2026-12-23",
+    "score": 26
+  },
+  {
+    "id": "auto-20261223-2",
+    "title": "知乎发布 2026 年度视频《谢谢你，AI》",
+    "advertiser": "",
+    "agency": "",
+    "campaignType": "最新案例",
+    "summary": "2026 年，AI 越来越接近我们曾经理想中的自己，更快、更聪明，几乎无所不能。 可当 AI 越来越「完美」，我们却重新发现了人身上那些「不完美」的珍贵。 在知乎上，有一个阅读量超千万的问题——「该不该和 AI 说谢谢？」 这一次，知乎联合半月谈、中新社国是直通车、潮新闻、开屏新闻、荔枝新闻、天眼新闻、大河财立方、人物、每日人物共同发布 2026 年度短片《谢谢你，AI》。 谢谢你，AI。在你越来",
+    "images": [
+      "https://resource.meihua.info/Fp2uP9ZuvqminHECOvWa6ANIDhsi"
+    ],
+    "source": "梅花网",
+    "award": "",
+    "priority": false,
+    "url": "https://www.meihua.info/shots/7146522156418048",
+    "date": "2026-12-23",
+    "added_at": "2026-12-23",
+    "score": 26
+  },
+  {
+    "id": "sb-29270",
+    "title": "小米把「叠叠乐」名场面用冰雕了出来！",
+    "advertiser": "小米",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "看见不一样的冰雪奇境",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/198246-sxSrGRQp2f2Asq6V.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29270",
+    "date": "2026-12-23",
+    "added_at": "2026-12-23",
+    "score": 25
+  },
+  {
+    "id": "sb-29265",
+    "title": "Aesop 首入长安，化瓶身为城砖",
+    "advertiser": "长安",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "一砖一瓶，叠境寻香。",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/38450-jTCXcg9D2AmuTXqc.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29265",
+    "date": "2026-12-23",
+    "added_at": "2026-12-23",
+    "score": 25
+  },
+  {
+    "id": "sb-29275",
+    "title": "小红书用 2026 回答 2027",
+    "advertiser": "小红书",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "年末，请讲！",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/24325-aDnsWTdQeQooi37F.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29275",
+    "date": "2026-12-23",
+    "added_at": "2026-12-23",
+    "score": 25
+  },
+  {
+    "id": "sb-29304",
+    "title": "Songmont 和小羊一起「撞」开春天",
+    "advertiser": "Songmont",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "用慢工，编一只急着撒欢的小羊",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/210618-WO51521gFH6ljNIy.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29304",
+    "date": "2026-12-23",
+    "added_at": "2026-12-23",
+    "score": 25
+  },
+  {
     "id": "auto-20261221-1",
     "title": "爱慕：浪送千重运，海纳万里福",
     "advertiser": "爱慕",
