@@ -1,5 +1,77 @@
 window.CASES = [
   {
+    "id": "sb-29336",
+    "title": "ChatGPT 在韩国开出首家快闪店",
+    "advertiser": "ChatGPT",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "ChatGPT 开快闪，卖的是新年计划？",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/210618-tUYP-lD-Tst5TspT.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29336",
+    "date": "2026-12-29",
+    "added_at": "2026-12-29",
+    "score": 25
+  },
+  {
+    "id": "sb-29356",
+    "title": "Burberry 官宣孙千出任品牌大使",
+    "advertiser": "Burberry",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "在经典与现代之间，探索更多风格可能。",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/38450-LRXuwHr8jH00XZIg.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29356",
+    "date": "2026-12-29",
+    "added_at": "2026-12-29",
+    "score": 25
+  },
+  {
+    "id": "sb-29322",
+    "title": "波司登新年把非遗藏羌祝福穿身上",
+    "advertiser": "波司登",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "新年满载祈愿，吉羊纳福添彩",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/198246-936dCHxDn3c9P4OX.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29322",
+    "date": "2026-12-29",
+    "added_at": "2026-12-29",
+    "score": 25
+  },
+  {
+    "id": "sb-29347",
+    "title": "KEEN House 在上海「安家」了！",
+    "advertiser": "KEEN House",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "让户外自然成为城市日常的一部分",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/210618-KGO-rbkYkulvX4iU.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29347",
+    "date": "2026-12-29",
+    "added_at": "2026-12-29",
+    "score": 25
+  },
+  {
     "id": "sb-29334",
     "title": "特别特鲜泡面官宣许飞为「特别大使」",
     "advertiser": "",
