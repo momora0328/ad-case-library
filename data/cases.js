@@ -1,5 +1,77 @@
 window.CASES = [
   {
+    "id": "sb-29354",
+    "title": "RIMOWA 新年向「善」而行",
+    "advertiser": "RIMOWA",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "新春之旅徐徐展开",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/198246-OUvIP-1dMvjyAK4h.png?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29354",
+    "date": "2027-12-31",
+    "added_at": "2027-01-01",
+    "score": 25
+  },
+  {
+    "id": "sb-29368",
+    "title": "优酸乳 × 比奇堡的居民演你上班！",
+    "advertiser": "优酸乳",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "不吃压力，只喝优酸乳",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/198246-BDQ8dohkX0uSzKug.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29368",
+    "date": "2027-01-01",
+    "added_at": "2027-01-01",
+    "score": 25
+  },
+  {
+    "id": "sb-29366",
+    "title": "美团外卖祝你「不止」生日快乐",
+    "advertiser": "美团",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "庆祝你的 2026，无论是高光或日常",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/198246-ks0WtMsCwQRa4D0-.png?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29366",
+    "date": "2027-01-01",
+    "added_at": "2027-01-01",
+    "score": 25
+  },
+  {
+    "id": "sb-29337",
+    "title": "MUJI 上海旗舰店围挡",
+    "advertiser": "MUJI",
+    "agency": "",
+    "campaignType": "每日快讯",
+    "summary": "愿生活在你手中，成为喜欢的样子",
+    "images": [
+      "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/198246-34Q52UaXVTyE3oX9.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+    ],
+    "source": "SocialBeta",
+    "award": "",
+    "priority": false,
+    "url": "https://socialbeta.com/campaign/29337",
+    "date": "2027-01-01",
+    "added_at": "2027-01-01",
+    "score": 25
+  },
+  {
     "id": "sb-29364",
     "title": "力士 × CASETiFY 做你的时尚外「挂」",
     "advertiser": "力士",
